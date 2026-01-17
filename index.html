@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RestaurantBooks - Accounting Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            transition: all 0.3s ease;
+        }
+        .progress-bar {
+            transition: width 0.5s ease-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-gradient-to-br from-orange-500 to-red-500 p-2 rounded-lg">
+                        <svg class="text-white" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="1" x2="12" y2="23"></line>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-slate-800">RestaurantBooks</h1>
+                        <p class="text-xs text-slate-500">Powered by HelloBooks.ai</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 hover:bg-slate-100 rounded-lg transition">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" class="text-slate-600">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                    </button>
+                    <button class="p-2 hover:bg-slate-100 rounded-lg transition">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" class="text-slate-600">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M12 1v6m0 6v6M4.2 4.2l4.2 4.2m5.2 5.2l4.2 4.2M1 12h6m6 0h6M4.2 19.8l4.2-4.2m5.2-5.2l4.2-4.2"></path>
+                        </svg>
+                    </button>
+                    <div class="flex items-center space-x-2 bg-slate-100 rounded-lg px-3 py-2">
+                        <div class="w-8 h-8 bg-gradient-to-br from-orange-400 to-red-400 rounded-full flex items-center justify-center text-white font-semibold text-sm">
+                            RC
+                        </div>
+                        <span class="text-sm font-medium text-slate-700">Riya's Cafe</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex space-x-8">
+                <button class="flex items-center space-x-2 py-4 border-b-2 border-orange-500 text-orange-600">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                    <span class="font-medium">Dashboard</span>
+                </button>
+                <button class="flex items-center space-x-2 py-4 border-b-2 border-transparent text-slate-600 hover:text-slate-800">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                        <polyline points="17 6 23 6 23 12"></polyline>
+                    </svg>
+                    <span class="font-medium">Daily Sales</span>
+                </button>
+                <button class="flex items-center space-x-2 py-4 border-b-2 border-transparent text-slate-600 hover:text-slate-800">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="font-medium">Inventory</span>
+                </button>
+                <button class="flex items-center space-x-2 py-4 border-b-2 border-transparent text-slate-600 hover:text-slate-800">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <span class="font-medium">Vendors</span>
+                </button>
+                <button class="flex items-center space-x-2 py-4 border-b-2 border-transparent text-slate-600 hover:text-slate-800">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    <span class="font-medium">Reports</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <!-- Today's Revenue -->
+            <div class="stat-card bg-white rounded-xl p-6 shadow-sm border border-slate-200 animate-fade-in">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="bg-green-100 p-3 rounded-lg">
+                        <svg class="text-green-600" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                    </div>
+                    <span class="text-xs font-semibold text-green-600 bg-green-50 px-2 py-1 rounded">+12.5%</span>
+                </div>
+                <h3 class="text-slate-600 text-sm font-medium">Today's Revenue</h3>
+                <p class="text-3xl font-bold text-slate-800 mt-2">₹45,230</p>
+                <p class="text-xs text-slate-500 mt-1">vs ₹40,200 yesterday</p>
+            </div>
+
+            <!-- Customers Served -->
+            <div class="stat-card bg-white rounded-xl p-6 shadow-sm border border-slate-200 animate-fade-in" style="animation-delay: 0.1s;">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="bg-blue-100 p-3 rounded-lg">
+                        <svg class="text-blue-600" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-1 rounded">+8.2%</span>
+                </div>
+                <h3 class="text-slate-600 text-sm font-medium">Customers Served</h3>
+                <p class="text-3xl font-bold text-slate-800 mt-2">187</p>
+                <p class="text-xs text-slate-500 mt-1">Avg. bill: ₹242</p>
+            </div>
+
+            <!-- Inventory Value -->
+            <div class="stat-card bg-white rounded-xl p-6 shadow-sm border border-slate-200 animate-fade-in" style="animation-delay: 0.2s;">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="bg-orange-100 p-3 rounded-lg">
+                        <svg class="text-orange-600" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                    </div>
+                    <span class="text-xs font-semibold text-red-600 bg-red-50 px-2 py-1 rounded">5 Low</span>
+                </div>
+                <h3 class="text-slate-600 text-sm font-medium">Inventory Value</h3>
+                <p class="text-3xl font-bold text-slate-800 mt-2">₹1.2L</p>
+                <p class="text-xs text-slate-500 mt-1">5 items need reorder</p>
+            </div>
+
+            <!-- Pending Payments -->
+            <div class="stat-card bg-white rounded-xl p-6 shadow-sm border border-slate-200 animate-fade-in" style="animation-delay: 0.3s;">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="bg-purple-100 p-3 rounded-lg">
+                        <svg class="text-purple-600" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23"></line>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                    </div>
+                    <span class="text-xs font-semibold text-orange-600 bg-orange-50 px-2 py-1 rounded">Due Soon</span>
+                </div>
+                <h3 class="text-slate-600 text-sm font-medium">Pending Payments</h3>
+                <p class="text-3xl font-bold text-slate-800 mt-2">₹32,500</p>
+                <p class="text-xs text-slate-500 mt-1">3 vendor bills</p>
+            </div>
+        </div>
+
+        <!-- AI Insights -->
+        <div class="bg-gradient-to-r from-orange-500 to-red-500 rounded-xl p-6 mb-8 text-white shadow-lg animate-fade-in" style="animation-delay: 0.4s;">
+            <div class="flex items-start justify-between">
+                <div class="flex-1">
+                    <div class="flex items-center space-x-2 mb-3">
+                        <div class="bg-white/20 p-2 rounded-lg">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold">AI Smart Insights</h3>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-sm text-white/90">🔥 Peak hours today: 1-3 PM and 7-9 PM. Consider staff scheduling.</p>
+                        <p class="text-sm text-white/90">📊 Paneer Tikka sales up 34% this week. Increase inventory.</p>
+                        <p class="text-sm text-white/90">⚠️ Tomato prices increased 15%. Auto-suggest menu price adjustment.</p>
+                    </div>
+                </div>
+                <button class="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg text-sm font-medium transition">
+                    View All
+                </button>
+            </div>
+        </div>
+
+        <!-- Two Column Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Sales Breakdown -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 animate-fade-in" style="animation-delay: 0.5s;">
+                <h3 class="text-lg font-bold text-slate-800 mb-4">Today's Sales by Category</h3>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-medium text-slate-700">Food Orders</span>
+                            <span class="text-sm font-bold text-slate-800">₹28,400</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-2">
+                            <div class="progress-bar bg-orange-500 h-2 rounded-full" style="width: 63%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-medium text-slate-700">Beverages</span>
+                            <span class="text-sm font-bold text-slate-800">₹9,800</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-2">
+                            <div class="progress-bar bg-blue-500 h-2 rounded-full" style="width: 22%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-medium text-slate-700">Desserts</span>
+                            <span class="text-sm font-bold text-slate-800">₹5,200</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-2">
+                            <div class="progress-bar bg-purple-500 h-2 rounded-full" style="width: 11%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-medium text-slate-700">Others</span>
+                            <span class="text-sm font-bold text-slate-800">₹1,830</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-2">
+                            <div class="progress-bar bg-slate-400 h-2 rounded-full" style="width: 4%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Low Stock Alerts -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 animate-fade-in" style="animation-delay: 0.6s;">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-bold text-slate-800">Low Stock Alerts</h3>
+                    <span class="bg-red-100 text-red-600 text-xs font-semibold px-2 py-1 rounded">5 Items</span>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg hover:bg-slate-100 transition">
+                        <div class="flex-1">
+                            <p class="font-medium text-slate-800">Basmati Rice</p>
+                            <p class="text-xs text-slate-500">Current: 8 kg • Need: 50 kg</p>
+                        </div>
+                        <button class="px-3 py-1 rounded text-xs font-semibold bg-red-100 text-red-600 hover:bg-red-200 transition">
+                            Order Now
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg hover:bg-slate-100 transition">
+                        <div class="flex-1">
+                            <p class="font-medium text-slate-800">Paneer</p>
+                            <p class="text-xs text-slate-500">Current: 2 kg • Need: 15 kg</p>
+                        </div>
+                        <button class="px-3 py-1 rounded text-xs font-semibold bg-red-100 text-red-600 hover:bg-red-200 transition">
+                            Order Now
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg hover:bg-slate-100 transition">
+                        <div class="flex-1">
+                            <p class="font-medium text-slate-800">Cooking Oil</p>
+                            <p class="text-xs text-slate-500">Current: 5 L • Need: 20 L</p>
+                        </div>
+                        <button class="px-3 py-1 rounded text-xs font-semibold bg-orange-100 text-orange-600 hover:bg-orange-200 transition">
+                            Order Now
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg hover:bg-slate-100 transition">
+                        <div class="flex-1">
+                            <p class="font-medium text-slate-800">Onions</p>
+                            <p class="text-xs text-slate-500">Current: 12 kg • Need: 40 kg</p>
+                        </div>
+                        <button class="px-3 py-1 rounded text-xs font-semibold bg-orange-100 text-orange-600 hover:bg-orange-200 transition">
+                            Order Now
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg hover:bg-slate-100 transition">
+                        <div class="flex-1">
+                            <p class="font-medium text-slate-800">Tomatoes</p>
+                            <p class="text-xs text-slate-500">Current: 10 kg • Need: 35 kg</p>
+                        </div>
+                        <button class="px-3 py-1 rounded text-xs font-semibold bg-yellow-100 text-yellow-600 hover:bg-yellow-200 transition">
+                            Order Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vendor Payments -->
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 mt-8 animate-fade-in" style="animation-delay: 0.7s;">
+            <h3 class="text-lg font-bold text-slate-800 mb-4">Upcoming Vendor Payments</h3>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                        <tr class="border-b border-slate-200">
+                            <th class="text-left py-3 px-4 text-sm font-semibold text-slate-600">Vendor</th>
+                            <th class="text-left py-3 px-4 text-sm font-semibold text-slate-600">Invoice #</th>
+                            <th class="text-left py-3 px-4 text-sm font-semibold text-slate-600">Amount</th>
+                            <th class="text-left py-3 px-4 text-sm font-semibold text-slate-600">Due Date</th>
+                            <th class="text-left py-3 px-4 text-sm font-semibold text-slate-600">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="py-3 px-4 text-sm text-slate-800">Fresh Vegetables Supplier</td>
+                            <td class="py-3 px-4 text-sm text-slate-600">INV-2401</td>
+                            <td class="py-3 px-4 text-sm font-semibold text-slate-800">₹12,500</td>
+                            <td class="py-3 px-4 text-sm">
+                                <span class="px-2 py-1 rounded text-xs font-semibold bg-red-100 text-red-600">Jan 18</span>
+                            </td>
+                            <td class="py-3 px-4">
+                                <button class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-1 rounded text-sm font-medium transition">
+                                    Pay Now
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="py-3 px-4 text-sm text-slate-800">Dairy Products Co.</td>
+                            <td class="py-3 px-4 text-sm text-slate-600">INV-2402</td>
+                            <td class="py-3 px-4 text-sm font-semibold text-slate-800">₹15,000</td>
+                            <td class="py-3 px-4 text-sm">
+                                <span class="px-2 py-1 rounded text-xs font-semibold bg-blue-100 text-blue-600">Jan 20</span>
+                            </td>
+                            <td class="py-3 px-4">
+                                <button class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-1 rounded text-sm font-medium transition">
+                                    Pay Now
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="py-3 px-4 text-sm text-slate-800">Spices & Masala Store</td>
+                            <td class="py-3 px-4 text-sm text-slate-600">INV-2403</td>
+                            <td class="py-3 px-4 text-sm font-semibold text-slate-800">₹5,000</td>
+                            <td class="py-3 px-4 text-sm">
+                                <span class="px-2 py-1 rounded text-xs font-semibold bg-blue-100 text-blue-600">Jan 22</span>
+                            </td>
+                            <td class="py-3 px-4">
+                                <button class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-1 rounded text-sm font-medium transition">
+                                    Pay Now
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Animate progress bars on load
+        window.addEventListener('load', function() {
+            const progressBars = document.querySelectorAll('.progress-bar');
+            progressBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>
